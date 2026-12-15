@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS core.dim_series (
     is_active BOOLEAN NOT NULL DEFAULT TRUE,
 
     CONSTRAINT fk_dim_series_source_code
-        FOREIGN KEY (source_code) REFERENCES core.dim_sources (source_code),
+    FOREIGN KEY (source_code) REFERENCES core.dim_sources (source_code),
     CONSTRAINT uq_dim_series_source_series
-        UNIQUE (source_code, source_series_code)
+    UNIQUE (source_code, source_series_code)
 );
