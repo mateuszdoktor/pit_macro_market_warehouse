@@ -81,7 +81,7 @@ def load_fred_series_metadata(rows: list[dict], db_url: str) -> int:
         logger.info("No rows to load into raw.fred_series_metadata")
         return 0
 
-    with psycopg.connect() as conn, conn.cursor() as cur:
+    with psycopg.connect(db_url) as conn, conn.cursor() as cur:
         try:
             t_start = time.perf_counter()
             cur.executemany(
@@ -131,7 +131,7 @@ def load_fred_observations(rows: list[dict], db_url: str) -> int:
         logger.info("No rows to load into raw.fred_observations")
         return 0
 
-    with psycopg.connect() as conn, conn.cursor() as cur:
+    with psycopg.connect(db_url) as conn, conn.cursor() as cur:
         try:
             t_start = time.perf_counter()
             cur.executemany(
