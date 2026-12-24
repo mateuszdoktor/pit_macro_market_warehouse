@@ -53,11 +53,15 @@ def fetch_fred_series_metadata(
 
     if response.status_code != 200:
         logger.error(
-            "FRED fetch failed  series=%s status=%s",
+            "FRED fetch failed series=%s status=%s body=%s",
             normalized_series_id,
             response.status_code,
+            response.text[:500],
         )
-        response.raise_for_status()
+        raise requests.HTTPError(
+            f"FRED series metadata API returned status {response.status_code} for series={normalized_series_id}",
+            response=response,
+        )
 
     payload = response.json()
     series_metadata = payload["seriess"][0]
@@ -142,14 +146,18 @@ def fetch_fred_observations(
 
     if response.status_code != 200:
         logger.error(
-            "FRED fetch failed  series=%s range=%s..%s status=%s elapsed_ms=%.0f",
+            "FRED fetch failed series=%s range=%s..%s status=%s elapsed_ms=%.0f body=%s",
             normalized_series_id,
             realtime_start.isoformat(),
             realtime_end.isoformat(),
             response.status_code,
             elapsed_ms,
+            response.text[:500],
         )
-        response.raise_for_status()
+        raise requests.HTTPError(
+            f"FRED observations API returned status {response.status_code} for series={normalized_series_id}",
+            response=response,
+        )
 
     payload = response.json()
     observations = payload["observations"]
